@@ -1,0 +1,9 @@
+{
+  "command": "isolate_quality_vector",
+  "payload": {
+    "id": "FT-41",
+    "revision": 2,
+    "reason": "Device metadata confidence does not match samples"
+  },
+  "expected_generation": 1
+}
