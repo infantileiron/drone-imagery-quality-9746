@@ -33,6 +33,19 @@ python3 -m unittest
 - 09:35 QA 隔离误标为清晰的 SG-41 特征。
 - 09:40 重新选带并查降级原因。
 
+## 开班验片预演
+
+`app/verification` 是与主服务解耦的选片规则预演：同一次预演并排返回“现用验对树数”
+和“试行验对树数”，处理树号重叠去重、4 人并发回执 p95（≤120 毫秒）、质检更正后
+旧回执失效与幂等签发，并给出开班留用/试行建议和人工复查批次。
+
+```sh
+python3 -m app.verification.demo
+python3 -m unittest tests.test_verification -v
+```
+
+规则与决策细节见 [开班验片预演](docs/verification.md)。
+
 ## HTTP 服务
 
 通过环境变量传入三枚不同、长度至少 24 位的 ASCII 令牌。
